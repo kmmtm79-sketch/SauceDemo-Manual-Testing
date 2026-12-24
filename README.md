@@ -1,41 +1,45 @@
-# SauceDemo Manual Testing Project
+# SauceDemo Manual Testing Portfolio
 
-A hands-on manual QA portfolio project on the public [SauceDemo (Swag Labs)](https://www.saucedemo.com/) demo application.
+A hands-on manual QA portfolio project using the public [SauceDemo (Swag Labs)](https://www.saucedemo.com/) demo application.
 
 ## Project Overview
 
-This project documents manual testing of the primary e-commerce journey: authentication, product listing, sorting, cart operations, checkout validation, order completion, account-specific behaviors, and regression testing.
+This project documents manual black-box testing of a demo e-commerce journey, including authentication, product display, cart behavior, checkout validation, order completion, account-specific behavior, and regression checks.
 
-- **Testing type:** Manual black-box / functional testing
+- **Testing approach:** Manual functional, negative, edge-case, and exploratory testing
 - **Execution window:** December 23–24, 2026
-- **Environment:** Desktop Chrome; exact browser and OS versions were not recorded
-- **Test cases designed:** 17
+- **Environment:** Desktop Chrome; exact browser and operating-system versions were not recorded
+- **Original test cases:** 17
 - **Regression scenarios:** 10
+- **Defect records:** 7 (some remain provisional or need further validation)
 
-## Testing Scope
+## Project Scope
 
-- Login with valid and invalid credentials
-- Product listing, product information, and sorting
-- Add/remove products and cart behavior
-- Reset App State
-- Checkout form validation and account-specific behavior
-- Checkout overview totals and successful order completion
-- Exploratory tests for observed edge cases
+1. Login and access to the inventory page.
+2. Product images, names, descriptions, and prices.
+3. Add-to-cart, remove-from-cart, and cart count behavior.
+4. Reset App State.
+5. Checkout information fields and required-field validation.
+6. Checkout totals and successful order completion.
+7. Account-specific behavior across the demo users.
 
-## Current Deliverables
+## Repository Contents
 
 | Path | Description |
 |---|---|
-| [Test Plan](SauceDemo_Test_Plan_v1.0.docx) | Week 1 test objectives, scope, approach, environment, and exit criteria |
+| [Test Plan](SauceDemo_Test_Plan_v1.0.docx) | Initial scope, objectives, approach, and exit criteria |
 | [Week 1 Excel Report](SauceDemo_Manual_Testing_Final_Report_v2.xlsx) | Original test cases and execution report |
-| [BUG-001 Report](SauceDemo_Bug_Report_BUG-001.docx) | Original detailed report for the product-image observation |
+| [BUG-001 Report](SauceDemo_Bug_Report_BUG-001.docx) | Detailed report for the product-image issue |
 | [BUG-001 Screenshot](problem_user_product_images.png) | Screenshot showing the repeated dog image |
-| [Bug Register](docs/BUG-REGISTER.md) | Consolidated Week 2 defect register and validation notes |
+| [Bug Register](docs/BUG-REGISTER.md) | Seven observed issue records and validation notes |
 | [Regression Results](docs/REGRESSION-RESULTS.md) | Outcomes for the 10 regression scenarios |
-| [Repro Minimization](docs/REPRO-MINIMIZATION.md) | Short reproduction paths for selected high-impact issues |
-| [Evidence Index](docs/EVIDENCE-INDEX.md) | Evidence availability and known gaps |
-| [Bug Register CSV](reports/BUG-REGISTER.csv) | Machine-readable Week 2 defect summary |
-| [Regression Checklist CSV](reports/REGRESSION-CHECKLIST.csv) | Machine-readable Week 2 regression scenarios and results |
+| [Repro Minimization](docs/REPRO-MINIMIZATION.md) | Short reproduction paths for selected issues |
+| [Evidence Index](docs/EVIDENCE-INDEX.md) | Available evidence and remaining evidence gaps |
+| [Bug Register CSV](reports/BUG-REGISTER.csv) | Machine-readable defect summary |
+| [Regression Checklist CSV](reports/REGRESSION-CHECKLIST.csv) | Machine-readable regression scenarios and results |
+| [Demo Script](docs/DEMO-SCRIPT.md) | Suggested 45–60 second portfolio walkthrough |
+
+The consolidated Week 2 Excel workbook and full evidence bundle are included in the accompanying handoff package. The screen recording is kept in that package rather than committed to this repository because of its size.
 
 ## Week 2 Defect Snapshot
 
@@ -45,39 +49,39 @@ This project documents manual testing of the primary e-commerce journey: authent
 | BUG-002 | Reset App State clears the cart but leaves a product button as `Remove` until refresh. | Confirmed – reproduced 2/2 |
 | BUG-003 | Checkout can complete with an empty cart and a $0.00 total. | Needs validation against an approved business rule |
 | BUG-004 | Last Name does not accept keyboard input for `problem_user` and `error_user`; `standard_user` works in comparison. | Reproduced – account scope reported by tester |
-| BUG-005 | Checkout button is missing from the cart for `visual_user` with a product present. | Confirmed – reproduced 2/2 |
+| BUG-005 | Checkout button is missing from the cart for `visual_user` when a product is present. | Confirmed – reproduced 2/2 |
 | BUG-006 | Third product was not added after two products were added for `problem_user`. | Single observation – needs validation |
 | BUG-007 | Finish did not complete checkout for `error_user` after Overview was reached. | Reproduced – recording supplied; attempt count not separately recorded |
 
-BUG-004 and BUG-007 are tracked separately because they describe different symptoms: the Last Name input defect and the Finish-stage failure. BUG-003 is a reproduced behavior, not a confirmed defect, until the expected empty-cart business rule is established.
+BUG-004 and BUG-007 are tracked separately because they describe different symptoms in the checkout journey: the Last Name input defect and the Finish-stage failure. BUG-003 is a reproduced behavior, not a confirmed defect until the expected empty-cart business rule is established.
 
 ## Regression Snapshot
 
-The Week 2 checklist contains 10 scenarios:
+The 10-scenario checklist currently records:
 
 - 3 Passed
 - 1 Passed – limited scope
 - 5 Failed
 - 1 Pending Requirement
 
-A failed regression result means the expected behavior was not met in the observed application state. It does **not** mean a code fix was deployed and then failed. No corrected build was provided, so formal post-fix retesting remains outstanding.
+A **Failed** regression result means the expected behavior was not met in the observed application state. It does not mean a fix was deployed and then failed. No corrected build was provided, so formal post-fix retesting remains outstanding.
 
-## Evidence and Limitations
+## Limitations and Open Items
 
-The existing repository contains the Week 1 product-image screenshot. Week 2 evidence was organized in the local Excel workbook and evidence package. The recording and selected stills for BUG-004, and selected screenshots for BUG-002 and BUG-005, are available in the accompanying project package; not every evidence file has been committed to this GitHub repository.
-
-- Exact browser and OS versions were not recorded.
-- BUG-003 requires an approved business rule before it can be classified as a defect.
+- BUG-003 requires an approved business rule before it can be classified as a confirmed defect.
 - BUG-006 needs a controlled second reproduction and supporting evidence.
-- Some account-specific scope details were reported by the tester and should be retested after a fix.
-- No API, database, performance, security, or automated test suite is included.
+- BUG-005 has a tester-confirmed comparison with `standard_user`, but a comparison screenshot was not supplied.
+- Exact browser and operating-system versions were not captured.
+- This is a manual UI testing project; API, database, performance, security, and automated testing are outside the recorded scope.
+- Post-fix retesting remains outstanding until a corrected build is available.
 
 ## How to Review
 
-1. Read the [Bug Register](docs/BUG-REGISTER.md).
+1. Start with the [Bug Register](docs/BUG-REGISTER.md).
 2. Review [Regression Results](docs/REGRESSION-RESULTS.md).
 3. Review [Repro Minimization](docs/REPRO-MINIMIZATION.md).
-4. Use the [Evidence Index](docs/EVIDENCE-INDEX.md) to identify available proof and gaps.
+4. Use the [Evidence Index](docs/EVIDENCE-INDEX.md) to understand which findings have supporting evidence.
+5. Follow the [Demo Script](docs/DEMO-SCRIPT.md) for a short project walkthrough.
 
 ## Disclaimer
 
