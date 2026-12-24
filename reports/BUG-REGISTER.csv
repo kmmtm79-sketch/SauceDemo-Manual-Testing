@@ -1,0 +1,8 @@
+"Bug ID","Title","Severity","Priority","Status","Evidence / Notes"
+"BUG-001","All six product cards display the same incorrect dog image with problem_user","Medium","P2","Confirmed - reproduced","Screenshot available"
+"BUG-002","Reset App State leaves product button as Remove until refresh","Low","P3","Confirmed - 2/2","Two screenshots available"
+"BUG-003","Checkout allows completing an order with an empty cart","Provisional Medium","Provisional P2","Needs validation","2/2 behavior reported; expected business rule not confirmed"
+"BUG-004","Last Name field does not accept keyboard input with problem_user and error_user","Medium","P2","Reproduced - account scope reported by tester","Three stills and MP4 in handoff package"
+"BUG-005","Checkout button is missing from the cart for visual_user with a product present","High","P2","Confirmed - 2/2","Screenshot available"
+"BUG-006","Third product cannot be added with problem_user after two products are added","Not assessed","Not assessed","Needs validation - single observation","No screenshot or second reproduction supplied"
+"BUG-007","Finish action does not complete checkout for error_user after Overview is reached","High","P2","Reproduced - attempt count not recorded","Recording and still in handoff package"
