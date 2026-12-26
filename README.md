@@ -86,3 +86,13 @@ A **Failed** regression result means the expected behavior was not met in the ob
 ## Disclaimer
 
 This is an independent QA learning portfolio using a public demo application. It is not affiliated with or endorsed by Sauce Labs.
+
+## Automation Testing
+
+This repository also includes a Selenium and Pytest automation project focused on the SauceDemo login functionality.
+
+- **Automated scenarios:** 4
+- **Latest recorded result:** 4 passed
+- **Tools:** Python, Selenium WebDriver, Pytest
+
+See the [Automation README](automation/README.md) for setup instructions, test scenarios, and execution commands.
