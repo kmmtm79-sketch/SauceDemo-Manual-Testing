@@ -7,11 +7,11 @@ A hands-on manual QA portfolio project using the public [SauceDemo (Swag Labs)](
 This project documents manual black-box testing of a demo e-commerce journey, including authentication, product display, cart behavior, checkout validation, order completion, account-specific behavior, and regression checks.
 
 - **Testing approach:** Manual functional, negative, edge-case, and exploratory testing
-- **Execution window:** December 23–24, 2026
+- **Execution window:** December 23–26, 2026
 - **Environment:** Desktop Chrome; exact browser and operating-system versions were not recorded
 - **Original test cases:** 17
 - **Regression scenarios:** 10
-- **Defect records:** 7 (some remain provisional or need further validation)
+- **Defect records:** 7 (including one provisional finding requiring business-rule validation)
 
 ## Project Scope
 
@@ -27,9 +27,10 @@ This project documents manual black-box testing of a demo e-commerce journey, in
 
 | Path | Description |
 |---|---|
-| [Test Plan](SauceDemo_Test_Plan_v1.0.docx) | Initial scope, objectives, approach, and exit criteria |
+| [Test Plan](Test%20Plan%20-%20SauceDemo.docx) | Initial scope, objectives, approach, and exit criteria |
 | [Week 1 Excel Report](SauceDemo_Manual_Testing_Final_Report_v2.xlsx) | Original test cases and execution report |
-| [BUG-001 Report](SauceDemo_Bug_Report_BUG-001.docx) | Detailed report for the product-image issue |
+| [Week 2 Excel Report](SauceDemo_Manual_Testing_Week2_FINAL_REVIEWED_2026-12-26.xlsx) | Updated workbook containing the bug log, execution records, evidence references, repro minimization, and regression checklist |
+| [Bug Report](Bug%20Report%20-%20SauceDemo.docx) | Original detailed bug report |
 | [BUG-001 Screenshot](problem_user_product_images.png) | Screenshot showing the repeated dog image |
 | [Bug Register](docs/BUG-REGISTER.md) | Seven observed issue records and validation notes |
 | [Regression Results](docs/REGRESSION-RESULTS.md) | Outcomes for the 10 regression scenarios |
@@ -37,9 +38,10 @@ This project documents manual black-box testing of a demo e-commerce journey, in
 | [Evidence Index](docs/EVIDENCE-INDEX.md) | Available evidence and remaining evidence gaps |
 | [Bug Register CSV](reports/BUG-REGISTER.csv) | Machine-readable defect summary |
 | [Regression Checklist CSV](reports/REGRESSION-CHECKLIST.csv) | Machine-readable regression scenarios and results |
-| [Demo Script](docs/DEMO-SCRIPT.md) | Suggested 45–60 second portfolio walkthrough |
+| [Demo Script](docs/DEMO-SCRIPT.md) | Suggested portfolio walkthrough |
+| [Automation README](automation/README.md) | Selenium and Pytest automation setup and execution instructions |
 
-The consolidated Week 2 Excel workbook and full evidence bundle are included in the accompanying handoff package. The screen recording is kept in that package rather than committed to this repository because of its size.
+The screen recording is kept in the accompanying evidence package rather than committed to this repository because of its size.
 
 ## Week 2 Defect Snapshot
 
@@ -47,13 +49,15 @@ The consolidated Week 2 Excel workbook and full evidence bundle are included in 
 |---|---|---|
 | BUG-001 | All six product cards show the same incorrect dog image for `problem_user`. | Confirmed – reproduced |
 | BUG-002 | Reset App State clears the cart but leaves a product button as `Remove` until refresh. | Confirmed – reproduced 2/2 |
-| BUG-003 | Checkout can complete with an empty cart and a $0.00 total. | Needs validation against an approved business rule |
-| BUG-004 | Last Name does not accept keyboard input for `problem_user` and `error_user`; `standard_user` works in comparison. | Reproduced – account scope reported by tester |
-| BUG-005 | Checkout button is missing from the cart for `visual_user` when a product is present. | Confirmed – reproduced 2/2 |
-| BUG-006 | Third product was not added after two products were added for `problem_user`. | Single observation – needs validation |
-| BUG-007 | Finish did not complete checkout for `error_user` after Overview was reached. | Reproduced – recording supplied; attempt count not separately recorded |
+| BUG-003 | Checkout can complete with an empty cart and a $0.00 total. | Observed – pending business-rule validation |
+| BUG-004 | Last Name does not accept keyboard input for `problem_user` and `error_user`. | Reproduced – account-specific behavior |
+| BUG-005 | Checkout button is missing from the cart for `visual_user` when a product is present. | Confirmed – controlled comparison with `standard_user` |
+| BUG-006 | Third product was not added after two products were added for `problem_user`. | Reproduced 2/2 |
+| BUG-007 | Finish did not complete checkout for `error_user` after Overview was reached. | Recording supplied – attempt count not separately recorded |
 
-BUG-004 and BUG-007 are tracked separately because they describe different symptoms in the checkout journey: the Last Name input defect and the Finish-stage failure. BUG-003 is a reproduced behavior, not a confirmed defect until the expected empty-cart business rule is established.
+BUG-004 and BUG-007 are tracked separately because they describe different symptoms in the checkout journey: the Last Name input defect and the Finish-stage failure.
+
+BUG-003 is a reproduced behavior, not a confirmed defect until the expected empty-cart business rule is established.
 
 ## Regression Snapshot
 
@@ -64,15 +68,16 @@ The 10-scenario checklist currently records:
 - 5 Failed
 - 1 Pending Requirement
 
-A **Failed** regression result means the expected behavior was not met in the observed application state. It does not mean a fix was deployed and then failed. No corrected build was provided, so formal post-fix retesting remains outstanding.
+A **Failed** regression result means the expected behavior was not met in the observed application state. It does not mean a fix was deployed and then failed.
+
+No corrected build was provided, so formal post-fix retesting remains outstanding.
 
 ## Limitations and Open Items
 
 - BUG-003 requires an approved business rule before it can be classified as a confirmed defect.
-- BUG-006 needs a controlled second reproduction and supporting evidence.
-- BUG-005 has a tester-confirmed comparison with `standard_user`, but a comparison screenshot was not supplied.
+- BUG-007 has supporting recording evidence, but the exact reproduction count was not separately recorded.
 - Exact browser and operating-system versions were not captured.
-- This is a manual UI testing project; API, database, performance, security, and automated testing are outside the recorded scope.
+- This is a manual UI testing project; API, database, performance, and security testing are outside the recorded scope.
 - Post-fix retesting remains outstanding until a corrected build is available.
 
 ## How to Review
@@ -81,11 +86,8 @@ A **Failed** regression result means the expected behavior was not met in the ob
 2. Review [Regression Results](docs/REGRESSION-RESULTS.md).
 3. Review [Repro Minimization](docs/REPRO-MINIMIZATION.md).
 4. Use the [Evidence Index](docs/EVIDENCE-INDEX.md) to understand which findings have supporting evidence.
-5. Follow the [Demo Script](docs/DEMO-SCRIPT.md) for a short project walkthrough.
-
-## Disclaimer
-
-This is an independent QA learning portfolio using a public demo application. It is not affiliated with or endorsed by Sauce Labs.
+5. Review the Week 2 Excel workbook for detailed execution and evidence records.
+6. Follow the [Demo Script](docs/DEMO-SCRIPT.md) for a short project walkthrough.
 
 ## Automation Testing
 
@@ -96,3 +98,7 @@ This repository also includes a Selenium and Pytest automation project focused o
 - **Tools:** Python, Selenium WebDriver, Pytest
 
 See the [Automation README](automation/README.md) for setup instructions, test scenarios, and execution commands.
+
+## Disclaimer
+
+This is an independent QA learning portfolio using a public demo application. It is not affiliated with or endorsed by Sauce Labs.
